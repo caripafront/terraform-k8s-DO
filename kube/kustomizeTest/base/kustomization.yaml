@@ -1,0 +1,24 @@
+# kustomization.yaml - Este archivo le dice a Kustomize qué recursos incluir
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# 1. Lista de todos los recursos YAML que vamos a usar
+resources:
+  - namespace.yaml
+  - deployment.yaml
+  - service.yaml
+
+# 2. Configuraciones comunes para todos los recursos
+namespace: hello-world
+
+# 3. Labels que se agregarán a TODOS los recursos
+labels:
+  - pairs:
+      app: hello-world
+      managed-by: kustomize
+    includeSelectors: true
+    includeTemplates: true
+# 4. Annotations comunes
+commonAnnotations:
+  version: "1.0.0"
+  deployed-by: "terraform-kustomize"

@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# 1. Hereda TODO del base
+resources:
+  - ../base
+
+# 2. Cambios específicos para producción
+namespace: hello-world-prod
+
+# 3. Más réplicas para producción
+patchesStrategicMerge:
+  - deployment-patch.yaml
+
+# 4. Labels específicos de prod
+labels:
+  - pairs:
+      environment: production
+      tier: frontend
+    includeSelectors: true
+    includeTemplates: true
